@@ -5,6 +5,7 @@ import com.sarat.dsavisualizer.model.TraceRequest;
 import com.sarat.dsavisualizer.model.TraceResponse;
 import com.sarat.dsavisualizer.service.AhoCorasick2Service;
 import com.sarat.dsavisualizer.service.AhoCorasickService;
+import com.sarat.dsavisualizer.service.ArborescenceService;
 import com.sarat.dsavisualizer.service.AvlService;
 import com.sarat.dsavisualizer.service.BacktrackingService;
 import com.sarat.dsavisualizer.service.BidirectionalDijkstraService;
@@ -22,17 +23,22 @@ import com.sarat.dsavisualizer.service.ContractionHierarchiesService;
 import com.sarat.dsavisualizer.service.ConvexHullService;
 import com.sarat.dsavisualizer.service.CountingService;
 import com.sarat.dsavisualizer.service.DiagonalTraverseService;
+import com.sarat.dsavisualizer.service.DiameterService;
 import com.sarat.dsavisualizer.service.DinicService;
 import com.sarat.dsavisualizer.service.DpService;
 import com.sarat.dsavisualizer.service.EertreeService;
+import com.sarat.dsavisualizer.service.EulerianService;
 import com.sarat.dsavisualizer.service.FenwickTreeService;
+import com.sarat.dsavisualizer.service.FloodFillService;
 import com.sarat.dsavisualizer.service.GeohashService;
+import com.sarat.dsavisualizer.service.GomoryHuService;
 import com.sarat.dsavisualizer.service.GraphService;
 import com.sarat.dsavisualizer.service.HashTableService;
 import com.sarat.dsavisualizer.service.HeapService;
 import com.sarat.dsavisualizer.service.HeapSortService;
 import com.sarat.dsavisualizer.service.HuffmanService;
 import com.sarat.dsavisualizer.service.ImplicitTreapService;
+import com.sarat.dsavisualizer.service.IslandsService;
 import com.sarat.dsavisualizer.service.CartesianTreeService;
 import com.sarat.dsavisualizer.service.CentroidService;
 import com.sarat.dsavisualizer.service.HldService;
@@ -44,10 +50,12 @@ import com.sarat.dsavisualizer.service.MinCostFlowService;
 import com.sarat.dsavisualizer.service.MosService;
 import com.sarat.dsavisualizer.service.PersistentSegService;
 import com.sarat.dsavisualizer.service.PstKthService;
+import com.sarat.dsavisualizer.service.PushRelabelService;
 import com.sarat.dsavisualizer.service.KdTreeService;
 import com.sarat.dsavisualizer.service.KmpService;
 import com.sarat.dsavisualizer.service.KnapsackService;
 import com.sarat.dsavisualizer.service.LazySegService;
+import com.sarat.dsavisualizer.service.LcaService;
 import com.sarat.dsavisualizer.service.LcpKasaiService;
 import com.sarat.dsavisualizer.service.LfuCacheService;
 import com.sarat.dsavisualizer.service.Lz77Service;
@@ -56,9 +64,11 @@ import com.sarat.dsavisualizer.service.LinkedListService;
 import com.sarat.dsavisualizer.service.LruCacheService;
 import com.sarat.dsavisualizer.service.ManacherService;
 import com.sarat.dsavisualizer.service.MaximalSquareService;
+import com.sarat.dsavisualizer.service.Matrix01Service;
 import com.sarat.dsavisualizer.service.MatrixMultService;
 import com.sarat.dsavisualizer.service.MaxFlowService;
 import com.sarat.dsavisualizer.service.PageRankService;
+import com.sarat.dsavisualizer.service.PathSumService;
 import com.sarat.dsavisualizer.service.QueueService;
 import com.sarat.dsavisualizer.service.QuickSelectService;
 import com.sarat.dsavisualizer.service.QuadtreeService;
@@ -71,6 +81,7 @@ import com.sarat.dsavisualizer.service.TspService;
 import com.sarat.dsavisualizer.service.YenService;
 import com.sarat.dsavisualizer.service.RadixService;
 import com.sarat.dsavisualizer.service.RotateMatrixService;
+import com.sarat.dsavisualizer.service.RottingService;
 import com.sarat.dsavisualizer.service.RedBlackService;
 import com.sarat.dsavisualizer.service.SamLcsService;
 import com.sarat.dsavisualizer.service.SamService;
@@ -88,6 +99,7 @@ import com.sarat.dsavisualizer.service.StoerWagnerService;
 import com.sarat.dsavisualizer.service.SqrtDecomp2Service;
 import com.sarat.dsavisualizer.service.SqrtDecompService;
 import com.sarat.dsavisualizer.service.StackService;
+import com.sarat.dsavisualizer.service.SubtreeQueriesService;
 import com.sarat.dsavisualizer.service.SudokuService;
 import com.sarat.dsavisualizer.service.SuffixArrayService;
 import com.sarat.dsavisualizer.service.SuffixTrieService;
@@ -96,6 +108,18 @@ import com.sarat.dsavisualizer.service.UnionFindService;
 import com.sarat.dsavisualizer.service.VoronoiService;
 import com.sarat.dsavisualizer.service.WordSearchService;
 import com.sarat.dsavisualizer.service.ZAlgorithmService;
+import com.sarat.dsavisualizer.service.BlossomService;
+import com.sarat.dsavisualizer.service.BurstBalloonsService;
+import com.sarat.dsavisualizer.service.DecodeWaysService;
+import com.sarat.dsavisualizer.service.EggDropService;
+import com.sarat.dsavisualizer.service.GameOfLifeService;
+import com.sarat.dsavisualizer.service.GraphColoringService;
+import com.sarat.dsavisualizer.service.KthSmallestService;
+import com.sarat.dsavisualizer.service.MaxCliqueService;
+import com.sarat.dsavisualizer.service.RowMedianService;
+import com.sarat.dsavisualizer.service.Search2d2Service;
+import com.sarat.dsavisualizer.service.VertexCoverService;
+import com.sarat.dsavisualizer.service.WordBreakService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -315,6 +339,57 @@ import java.util.Set;
  * "a,b,c;d,e,f;..." matrix, the rows are not all the same
  * length, the matrix is not square, its size is outside
  * 2..6, or any cost is outside 0..99.
+ * Validation rule (Phase 32): push-relabel 400 like max flow
+ * (2..12 edges, [u, v, capacity] triples, capacity 1..99,
+ * node ids 0..9, start/target present, distinct and in the
+ * graph). Edmonds' arborescence 400 when graphEdges/start
+ * is missing, any edge is not [u, v] or [u, v, weight], any
+ * node id is outside 0..9, any weight is &lt;= 0, or some
+ * node is not reachable from the root. Gomory-Hu 400 when
+ * graphEdges is missing/empty, any edge is not [u, v] or
+ * [u, v, weight], any node id is outside 0..9, any weight
+ * is outside 1..99, or the graph is not connected (no
+ * start). Eulerian 400 when graphEdges is missing/empty,
+ * any node id is outside 0..9, the graph is not connected,
+ * the odd-degree count is not 0 or 2, or a given start is
+ * not in the graph. Islands and 01 matrix 400 when the
+ * matrix is missing/unparseable (2..6 x 2..6) or not
+ * binary; 01 matrix also 400 with no 0 cell. Flood fill
+ * 400 when the matrix is bad, startCell is not [row, col]
+ * in bounds, or the value is missing. Rotting oranges 400
+ * when the matrix is bad or any cell is outside {0, 1, 2}.
+ * The four tree queries 400 when the edges do not form a
+ * tree rooted at 0 (2..10 nodes, ids 0..9, n-1 edges,
+ * connected); LCA also 400 when start/target is missing or
+ * not in the tree; path-sum and subtree queries also 400
+ * when values is missing or its length differs from the
+ * node count; path-sum also 400 when the target is
+ * missing.
+ * Validation rule (Phase 33): blossom, graph coloring
+ * and vertex cover 400 when graphEdges is missing/empty,
+ * any edge is not [u, v] or [u, v, weight], any node id
+ * is outside 0..9, there is a self-loop, or the edge
+ * count is outside 1..12 (blossom also 400 with fewer
+ * than 2 distinct nodes); max clique the same with ids
+ * 0..7 and 1..15 edges. Game of life 400 when the
+ * matrix is missing/unparseable (2..6 x 2..6) or not
+ * binary. Search 2D II 400 when the matrix is bad, any
+ * row or column is not sorted ascending, or the target
+ * is missing. Kth smallest 400 when the matrix is bad
+ * or unsorted, or k (target) is missing or outside
+ * 1..rows*cols. Row median 400 when the matrix is bad,
+ * any row is not sorted ascending, or the element
+ * count is even. Egg drop 400 when value (eggs) is
+ * missing or outside 1..5, or target (floors) is
+ * missing or outside 1..30. Burst balloons 400 when
+ * values is missing, has fewer than 2 or more than 6
+ * entries, or any value is outside 1..99. Word break
+ * 400 when word is missing, longer than 15 or not
+ * lowercase letters, or words is missing, has fewer
+ * than 1 or more than 10 entries, or any word is
+ * empty, longer than 15 or not lowercase letters.
+ * Decode ways 400 when word is missing, longer than 15
+ * or not all digits.
  */
 @RestController
 @RequestMapping("/api")
@@ -414,6 +489,30 @@ public class VisualizationController {
     private final TransposeService transposeService;
     private final DiagonalTraverseService diagonalTraverseService;
     private final MaximalSquareService maximalSquareService;
+    private final PushRelabelService pushRelabelService;
+    private final ArborescenceService arborescenceService;
+    private final GomoryHuService gomoryHuService;
+    private final EulerianService eulerianService;
+    private final IslandsService islandsService;
+    private final FloodFillService floodFillService;
+    private final Matrix01Service matrix01Service;
+    private final RottingService rottingService;
+    private final LcaService lcaService;
+    private final DiameterService diameterService;
+    private final PathSumService pathSumService;
+    private final SubtreeQueriesService subtreeQueriesService;
+    private final BlossomService blossomService;
+    private final MaxCliqueService maxCliqueService;
+    private final GraphColoringService graphColoringService;
+    private final VertexCoverService vertexCoverService;
+    private final GameOfLifeService gameOfLifeService;
+    private final Search2d2Service search2d2Service;
+    private final KthSmallestService kthSmallestService;
+    private final RowMedianService rowMedianService;
+    private final EggDropService eggDropService;
+    private final BurstBalloonsService burstBalloonsService;
+    private final WordBreakService wordBreakService;
+    private final DecodeWaysService decodeWaysService;
 
     public VisualizationController(SortingService sortingService,
                                    SearchService searchService,
@@ -507,7 +606,31 @@ public class VisualizationController {
                                    StoerWagnerService stoerWagnerService,
                                    TransposeService transposeService,
                                    DiagonalTraverseService diagonalTraverseService,
-                                   MaximalSquareService maximalSquareService) {
+                                   MaximalSquareService maximalSquareService,
+                                   PushRelabelService pushRelabelService,
+                                   ArborescenceService arborescenceService,
+                                   GomoryHuService gomoryHuService,
+                                   EulerianService eulerianService,
+                                   IslandsService islandsService,
+                                   FloodFillService floodFillService,
+                                   Matrix01Service matrix01Service,
+                                   RottingService rottingService,
+                                   LcaService lcaService,
+                                   DiameterService diameterService,
+                                   PathSumService pathSumService,
+                                   SubtreeQueriesService subtreeQueriesService,
+                                   BlossomService blossomService,
+                                   MaxCliqueService maxCliqueService,
+                                   GraphColoringService graphColoringService,
+                                   VertexCoverService vertexCoverService,
+                                   GameOfLifeService gameOfLifeService,
+                                   Search2d2Service search2d2Service,
+                                   KthSmallestService kthSmallestService,
+                                   RowMedianService rowMedianService,
+                                   EggDropService eggDropService,
+                                   BurstBalloonsService burstBalloonsService,
+                                   WordBreakService wordBreakService,
+                                   DecodeWaysService decodeWaysService) {
         this.sortingService = sortingService;
         this.searchService = searchService;
         this.stackService = stackService;
@@ -601,6 +724,30 @@ public class VisualizationController {
         this.transposeService = transposeService;
         this.diagonalTraverseService = diagonalTraverseService;
         this.maximalSquareService = maximalSquareService;
+        this.pushRelabelService = pushRelabelService;
+        this.arborescenceService = arborescenceService;
+        this.gomoryHuService = gomoryHuService;
+        this.eulerianService = eulerianService;
+        this.islandsService = islandsService;
+        this.floodFillService = floodFillService;
+        this.matrix01Service = matrix01Service;
+        this.rottingService = rottingService;
+        this.lcaService = lcaService;
+        this.diameterService = diameterService;
+        this.pathSumService = pathSumService;
+        this.subtreeQueriesService = subtreeQueriesService;
+        this.blossomService = blossomService;
+        this.maxCliqueService = maxCliqueService;
+        this.graphColoringService = graphColoringService;
+        this.vertexCoverService = vertexCoverService;
+        this.gameOfLifeService = gameOfLifeService;
+        this.search2d2Service = search2d2Service;
+        this.kthSmallestService = kthSmallestService;
+        this.rowMedianService = rowMedianService;
+        this.eggDropService = eggDropService;
+        this.burstBalloonsService = burstBalloonsService;
+        this.wordBreakService = wordBreakService;
+        this.decodeWaysService = decodeWaysService;
     }
 
     @GetMapping("/health")
@@ -1168,6 +1315,60 @@ public class VisualizationController {
                 new TraceResponse("Matrix Chain Multiplication", steps));
     }
 
+    // ---- Egg drop, burst balloons, word break,
+    // decode ways (Phase 33, DP v2) ----
+
+    @PostMapping("/dp/eggdrop")
+    public ResponseEntity<?> eggDrop(@RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateEggDrop(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = eggDropService.eggDrop(
+                request.getValue(), request.getTarget());
+        return ResponseEntity.ok(
+                new TraceResponse("Egg Drop", steps));
+    }
+
+    @PostMapping("/dp/burstballoons")
+    public ResponseEntity<?> burstBalloons(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateBurstBalloons(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = burstBalloonsService.burstBalloons(
+                request.getValues());
+        return ResponseEntity.ok(
+                new TraceResponse("Burst Balloons", steps));
+    }
+
+    @PostMapping("/dp/wordbreak")
+    public ResponseEntity<?> wordBreak(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateWordBreak(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = wordBreakService.wordBreak(
+                request.getWord(), request.getWords());
+        return ResponseEntity.ok(
+                new TraceResponse("Word Break", steps));
+    }
+
+    @PostMapping("/dp/decodeways")
+    public ResponseEntity<?> decodeWays(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateDecodeWays(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = decodeWaysService.decodeWays(
+                request.getWord());
+        return ResponseEntity.ok(
+                new TraceResponse("Decode Ways", steps));
+    }
+
     // ---- Segment tree (Phase 13) ----
 
     @PostMapping("/segmenttree/build")
@@ -1627,6 +1828,117 @@ public class VisualizationController {
                 request.getGraphEdges());
         return ResponseEntity.ok(
                 new TraceResponse("Stoer-Wagner Min Cut", steps));
+    }
+
+    // ---- Push-Relabel max flow, Edmonds' arborescence,
+    // Gomory-Hu tree, Eulerian path (Phase 32, graphs v4) ----
+
+    @PostMapping("/graph/pushrelabel")
+    public ResponseEntity<?> graphPushRelabel(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validatePushRelabel(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = pushRelabelService.pushRelabel(
+                request.getGraphEdges(), request.getStart(),
+                request.getTarget());
+        return ResponseEntity.ok(
+                new TraceResponse("Push-Relabel Max Flow", steps));
+    }
+
+    @PostMapping("/graph/arborescence")
+    public ResponseEntity<?> graphArborescence(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateArborescence(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = arborescenceService.arborescence(
+                request.getGraphEdges(), request.getStart());
+        return ResponseEntity.ok(new TraceResponse(
+                "Edmonds' Arborescence", steps));
+    }
+
+    @PostMapping("/graph/gomoryhu")
+    public ResponseEntity<?> graphGomoryHu(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateGomoryHu(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = gomoryHuService.gomoryHu(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Gomory-Hu Tree", steps));
+    }
+
+    @PostMapping("/graph/eulerian")
+    public ResponseEntity<?> graphEulerian(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateEulerian(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = eulerianService.eulerian(
+                request.getGraphEdges(), request.getStart());
+        return ResponseEntity.ok(
+                new TraceResponse("Eulerian Path", steps));
+    }
+
+    // ---- Blossom matching, max clique, graph coloring,
+    // vertex cover (Phase 33, graphs v5) ----
+
+    @PostMapping("/graph/blossom")
+    public ResponseEntity<?> graphBlossom(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateBlossom(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = blossomService.blossom(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Blossom Matching", steps));
+    }
+
+    @PostMapping("/graph/maxclique")
+    public ResponseEntity<?> graphMaxClique(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateMaxClique(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = maxCliqueService.maxClique(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Maximum Clique", steps));
+    }
+
+    @PostMapping("/graph/graphcoloring")
+    public ResponseEntity<?> graphGraphColoring(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateGraphColoring(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = graphColoringService.graphColoring(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Graph Coloring", steps));
+    }
+
+    @PostMapping("/graph/vertexcover")
+    public ResponseEntity<?> graphVertexCover(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateVertexCover(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = vertexCoverService.vertexCover(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Vertex Cover", steps));
     }
 
     @PostMapping("/lfu/simulate")
@@ -2352,6 +2664,169 @@ public class VisualizationController {
                 request.getWord());
         return ResponseEntity.ok(new TraceResponse(
                 "Maximal Square", steps));
+    }
+
+    // ---- Number of islands, flood fill, 01 matrix,
+    // rotting oranges (Phase 32, matrices v4) ----
+
+    @PostMapping("/matrix/islands")
+    public ResponseEntity<?> matrixIslands(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateIslands(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = islandsService.islands(request.getWord());
+        return ResponseEntity.ok(new TraceResponse(
+                "Number of Islands", steps));
+    }
+
+    @PostMapping("/matrix/floodfill")
+    public ResponseEntity<?> matrixFloodFill(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateFloodFill(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = floodFillService.floodFill(
+                request.getWord(), request.getStartCell(),
+                request.getValue());
+        return ResponseEntity.ok(new TraceResponse(
+                "Flood Fill", steps));
+    }
+
+    @PostMapping("/matrix/matrix01")
+    public ResponseEntity<?> matrixMatrix01(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateMatrix01(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = matrix01Service.matrix01(request.getWord());
+        return ResponseEntity.ok(new TraceResponse(
+                "01 Matrix", steps));
+    }
+
+    @PostMapping("/matrix/rotting")
+    public ResponseEntity<?> matrixRotting(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateRotting(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = rottingService.rotting(request.getWord());
+        return ResponseEntity.ok(new TraceResponse(
+                "Rotting Oranges", steps));
+    }
+
+    // ---- Game of life, search 2D II, kth smallest,
+    // row-wise median (Phase 33, matrices v5) ----
+
+    @PostMapping("/matrix/gameoflife")
+    public ResponseEntity<?> matrixGameOfLife(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateGameOfLife(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = gameOfLifeService.gameOfLife(
+                request.getWord());
+        return ResponseEntity.ok(new TraceResponse(
+                "Game of Life", steps));
+    }
+
+    @PostMapping("/matrix/search2d2")
+    public ResponseEntity<?> matrixSearch2d2(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateSearch2d2(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = search2d2Service.search2d2(
+                request.getWord(), request.getTarget());
+        return ResponseEntity.ok(new TraceResponse(
+                "Search a 2D Matrix II", steps));
+    }
+
+    @PostMapping("/matrix/kthsmallest")
+    public ResponseEntity<?> matrixKthSmallest(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateKthSmallest(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = kthSmallestService.kthSmallest(
+                request.getWord(), request.getTarget());
+        return ResponseEntity.ok(new TraceResponse(
+                "Kth Smallest in a Sorted Matrix", steps));
+    }
+
+    @PostMapping("/matrix/rowmedian")
+    public ResponseEntity<?> matrixRowMedian(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateRowMedian(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = rowMedianService.rowMedian(
+                request.getWord());
+        return ResponseEntity.ok(new TraceResponse(
+                "Median in a Row-Wise Sorted Matrix", steps));
+    }
+
+    // ---- LCA, tree diameter, path-sum, subtree queries
+    // (Phase 32, tree queries) ----
+
+    @PostMapping("/tree/lca")
+    public ResponseEntity<?> treeLca(@RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateLca(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = lcaService.lca(request.getGraphEdges(),
+                request.getStart(), request.getTarget());
+        return ResponseEntity.ok(new TraceResponse(
+                "Lowest Common Ancestor", steps));
+    }
+
+    @PostMapping("/tree/diameter")
+    public ResponseEntity<?> treeDiameter(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateDiameter(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = diameterService.diameter(
+                request.getGraphEdges());
+        return ResponseEntity.ok(new TraceResponse(
+                "Tree Diameter", steps));
+    }
+
+    @PostMapping("/tree/pathsum")
+    public ResponseEntity<?> treePathSum(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validatePathSum(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = pathSumService.pathSum(
+                request.getGraphEdges(), request.getValues(),
+                request.getTarget());
+        return ResponseEntity.ok(new TraceResponse(
+                "Path Sum", steps));
+    }
+
+    @PostMapping("/tree/subtreequeries")
+    public ResponseEntity<?> treeSubtreeQueries(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateSubtreeQueries(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = subtreeQueriesService.subtreeQueries(
+                request.getGraphEdges(), request.getValues());
+        return ResponseEntity.ok(new TraceResponse(
+                "Subtree Queries", steps));
     }
 
     // ---- Validation helpers ----
@@ -5736,6 +6211,999 @@ public class VisualizationController {
             }
         }
         return null;
+    }
+
+    /**
+     * 400 when graphEdges is missing/empty, shorter than 2
+     * or longer than 12, any edge is not [from, to,
+     * capacity], any node id is outside 0..9, any capacity
+     * is outside 1..99, start/target is missing, they are
+     * equal, or either is not a node in the graph — the
+     * validateMaxFlow bounds, with push-relabel's wording.
+     * Null means "no error".
+     */
+    private ResponseEntity<?> validatePushRelabel(TraceRequest request) {
+        if (request == null || request.getGraphEdges() == null
+                || request.getGraphEdges().isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "graphEdges must not be empty"));
+        }
+        if (request.getGraphEdges().size() < 2
+                || request.getGraphEdges().size() > 12) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "push-relabel max flow needs between 2 "
+                                    + "and 12 edges"));
+        }
+        Set<Integer> nodes = new HashSet<>();
+        for (List<Integer> edge : request.getGraphEdges()) {
+            if (edge == null || edge.size() != 3) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "each edge must be "
+                                        + "[from, to, capacity]"));
+            }
+            Integer u = edge.get(0);
+            Integer v = edge.get(1);
+            Integer c = edge.get(2);
+            if (u == null || v == null || u < 0 || u > 9
+                    || v < 0 || v > 9) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "push-relabel max flow node ids must "
+                                        + "be between 0 and 9"));
+            }
+            if (c == null || c < 1 || c > 99) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "push-relabel max flow capacity must "
+                                        + "be between 1 and 99"));
+            }
+            nodes.add(u);
+            nodes.add(v);
+        }
+        if (request.getStart() == null || request.getTarget() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "start and target must not be null"));
+        }
+        if (request.getStart().equals(request.getTarget())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "source and sink must be different"));
+        }
+        if (!nodes.contains(request.getStart())
+                || !nodes.contains(request.getTarget())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "start and target must be nodes in the "
+                                    + "graph"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when graphEdges is missing/empty, the root
+     * (start) is missing, any edge is not [from, to] or
+     * [from, to, weight], any node id is outside 0..9,
+     * any weight is &lt;= 0, the root is not a node in
+     * the graph, or some node is not reachable from the
+     * root. Null means "no error".
+     */
+    private ResponseEntity<?> validateArborescence(TraceRequest request) {
+        if (request == null || request.getGraphEdges() == null
+                || request.getGraphEdges().isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "graphEdges must not be empty"));
+        }
+        if (request.getStart() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "start must not be null"));
+        }
+        Set<Integer> nodes = new HashSet<>();
+        Map<Integer, Set<Integer>> out = new HashMap<>();
+        for (List<Integer> edge : request.getGraphEdges()) {
+            if (edge == null || (edge.size() != 2 && edge.size() != 3)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "each edge must be [from, to] or "
+                                        + "[from, to, weight]"));
+            }
+            Integer u = edge.get(0);
+            Integer v = edge.get(1);
+            if (u == null || v == null || u < 0 || u > 9
+                    || v < 0 || v > 9) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "arborescence node ids must be "
+                                        + "between 0 and 9"));
+            }
+            nodes.add(u);
+            nodes.add(v);
+            out.computeIfAbsent(u, k -> new HashSet<>()).add(v);
+        }
+        ResponseEntity<?> weights = validateWeights(request,
+                "Edmonds' arborescence");
+        if (weights != null) {
+            return weights;
+        }
+        if (!nodes.contains(request.getStart())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "start must be a node in the graph"));
+        }
+        // Every node must be reachable from the root.
+        Set<Integer> seen = new HashSet<>();
+        List<Integer> queue = new ArrayList<>();
+        queue.add(request.getStart());
+        seen.add(request.getStart());
+        while (!queue.isEmpty()) {
+            Integer u = queue.remove(0);
+            for (Integer v : out.getOrDefault(u, Set.of())) {
+                if (seen.add(v)) {
+                    queue.add(v);
+                }
+            }
+        }
+        if (!seen.containsAll(nodes)) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "arborescence needs every node "
+                                    + "reachable from the root"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when graphEdges is missing/empty, any edge is
+     * not [from, to] or [from, to, weight], any node id
+     * is outside 0..9, any weight is outside 1..99, or
+     * the graph is not connected. No start (the Kruskal
+     * shape plus connectivity). Null means "no error".
+     */
+    private ResponseEntity<?> validateGomoryHu(TraceRequest request) {
+        if (request == null || request.getGraphEdges() == null
+                || request.getGraphEdges().isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "graphEdges must not be empty"));
+        }
+        Set<Integer> nodes = new HashSet<>();
+        Map<Integer, Set<Integer>> adj = new HashMap<>();
+        for (List<Integer> edge : request.getGraphEdges()) {
+            if (edge == null || (edge.size() != 2 && edge.size() != 3)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "each edge must be [from, to] or "
+                                        + "[from, to, weight]"));
+            }
+            Integer u = edge.get(0);
+            Integer v = edge.get(1);
+            if (u == null || v == null || u < 0 || u > 9
+                    || v < 0 || v > 9) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "gomory-hu node ids must be between "
+                                        + "0 and 9"));
+            }
+            if (edge.size() == 3 && edge.get(2) != null
+                    && (edge.get(2) < 1 || edge.get(2) > 99)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "gomory-hu weights must be between "
+                                        + "1 and 99"));
+            }
+            if (u.equals(v)) {
+                continue;
+            }
+            nodes.add(u);
+            nodes.add(v);
+            adj.computeIfAbsent(u, k -> new HashSet<>()).add(v);
+            adj.computeIfAbsent(v, k -> new HashSet<>()).add(u);
+        }
+        if (nodes.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "gomory-hu needs at least one edge "
+                                    + "between two different nodes"));
+        }
+        // Connected: BFS from the smallest node must reach all.
+        Set<Integer> seen = new HashSet<>();
+        List<Integer> queue = new ArrayList<>();
+        Integer first = nodes.stream().min(Integer::compareTo).orElse(null);
+        queue.add(first);
+        seen.add(first);
+        while (!queue.isEmpty()) {
+            Integer u = queue.remove(0);
+            for (Integer v : adj.getOrDefault(u, Set.of())) {
+                if (seen.add(v)) {
+                    queue.add(v);
+                }
+            }
+        }
+        if (!seen.containsAll(nodes)) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "gomory-hu needs a connected graph"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when graphEdges is missing/empty, any edge is
+     * not [from, to] or [from, to, weight], any node id
+     * is outside 0..9, the graph (ignoring isolated
+     * vertices) is not connected, the odd-degree count
+     * is not 0 or 2, or a given start is not a node in
+     * the graph. Null means "no error".
+     */
+    private ResponseEntity<?> validateEulerian(TraceRequest request) {
+        if (request == null || request.getGraphEdges() == null
+                || request.getGraphEdges().isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "graphEdges must not be empty"));
+        }
+        Set<Integer> nodes = new HashSet<>();
+        Map<Integer, Set<Integer>> adj = new HashMap<>();
+        Map<Integer, Integer> degree = new HashMap<>();
+        for (List<Integer> edge : request.getGraphEdges()) {
+            if (edge == null || (edge.size() != 2 && edge.size() != 3)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "each edge must be [from, to] or "
+                                        + "[from, to, weight]"));
+            }
+            Integer u = edge.get(0);
+            Integer v = edge.get(1);
+            if (u == null || v == null || u < 0 || u > 9
+                    || v < 0 || v > 9) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "eulerian node ids must be between "
+                                        + "0 and 9"));
+            }
+            if (u.equals(v)) {
+                continue;
+            }
+            nodes.add(u);
+            nodes.add(v);
+            adj.computeIfAbsent(u, k -> new HashSet<>()).add(v);
+            adj.computeIfAbsent(v, k -> new HashSet<>()).add(u);
+            degree.merge(u, 1, Integer::sum);
+            degree.merge(v, 1, Integer::sum);
+        }
+        if (nodes.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "eulerian needs at least one edge "
+                                    + "between two different nodes"));
+        }
+        Set<Integer> seen = new HashSet<>();
+        List<Integer> queue = new ArrayList<>();
+        Integer first = nodes.stream().min(Integer::compareTo).orElse(null);
+        queue.add(first);
+        seen.add(first);
+        while (!queue.isEmpty()) {
+            Integer u = queue.remove(0);
+            for (Integer v : adj.getOrDefault(u, Set.of())) {
+                if (seen.add(v)) {
+                    queue.add(v);
+                }
+            }
+        }
+        if (!seen.containsAll(nodes)) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "eulerian needs a connected graph"));
+        }
+        long odd = degree.values().stream()
+                .filter(d -> d % 2 == 1).count();
+        if (odd != 0 && odd != 2) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "no Eulerian trail: " + odd
+                                    + " odd-degree vertices"));
+        }
+        if (request.getStart() != null
+                && !nodes.contains(request.getStart())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "start must be a node in the graph"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns) or any cell is not 0 or 1.
+     * Null means "no error".
+     */
+    private ResponseEntity<?> validateIslands(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "number of islands needs a matrix of "
+                                    + "2..6 rows and 2..6 columns, "
+                                    + "each cell between -999 and "
+                                    + "999"));
+        }
+        for (int[] row : matrix) {
+            for (int v : row) {
+                if (v != 0 && v != 1) {
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("error",
+                                    "number of islands needs a "
+                                            + "binary matrix (0s and "
+                                            + "1s)"));
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns), startCell is not [row,
+     * col] in bounds, or the new color (value) is
+     * missing. Null means "no error".
+     */
+    private ResponseEntity<?> validateFloodFill(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "flood fill needs a matrix of 2..6 "
+                                    + "rows and 2..6 columns, each "
+                                    + "cell between -999 and 999"));
+        }
+        List<Integer> cell = request.getStartCell();
+        if (cell == null || cell.size() != 2 || cell.get(0) == null
+                || cell.get(1) == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "flood fill needs a startCell "
+                                    + "[row, col]"));
+        }
+        int r = cell.get(0);
+        int c = cell.get(1);
+        if (r < 0 || r >= matrix.length || c < 0
+                || c >= matrix[0].length) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "flood fill start cell (" + r + "," + c
+                                    + ") is out of range"));
+        }
+        if (request.getValue() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "flood fill needs a new color (value)"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns), any cell is not 0 or 1, or
+     * there is no 0 cell. Null means "no error".
+     */
+    private ResponseEntity<?> validateMatrix01(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "01 matrix needs a matrix of 2..6 "
+                                    + "rows and 2..6 columns, each "
+                                    + "cell between -999 and 999"));
+        }
+        boolean hasZero = false;
+        for (int[] row : matrix) {
+            for (int v : row) {
+                if (v != 0 && v != 1) {
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("error",
+                                    "01 matrix needs a binary "
+                                            + "matrix (0s and 1s)"));
+                }
+                if (v == 0) {
+                    hasZero = true;
+                }
+            }
+        }
+        if (!hasZero) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "01 matrix needs at least one 0"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns) or any cell is outside
+     * {0, 1, 2}. Null means "no error".
+     */
+    private ResponseEntity<?> validateRotting(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "rotting oranges needs a matrix of "
+                                    + "2..6 rows and 2..6 columns, "
+                                    + "each cell between -999 and "
+                                    + "999"));
+        }
+        for (int[] row : matrix) {
+            for (int v : row) {
+                if (v < 0 || v > 2) {
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("error",
+                                    "rotting oranges needs values "
+                                            + "0, 1 or 2"));
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Shared undirected-graph check (Phase 33): 400 when
+     * graphEdges is missing/empty, the edge count is
+     * outside 1..maxEdges, any edge is not [from, to] or
+     * [from, to, weight], any node id is outside
+     * 0..maxId, or there is a self-loop. Weights are
+     * ignored. Null means "no error".
+     */
+    private ResponseEntity<?> validateUndirectedEdges(
+            TraceRequest request, String name, int maxEdges,
+            int maxId) {
+        if (request == null || request.getGraphEdges() == null
+                || request.getGraphEdges().isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "graphEdges must not be empty"));
+        }
+        if (request.getGraphEdges().size() > maxEdges) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            name + " needs between 1 and "
+                                    + maxEdges + " edges"));
+        }
+        for (List<Integer> edge : request.getGraphEdges()) {
+            if (edge == null || (edge.size() != 2 && edge.size() != 3)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "each edge must be [from, to] or "
+                                        + "[from, to, weight]"));
+            }
+            Integer u = edge.get(0);
+            Integer v = edge.get(1);
+            if (u == null || v == null || u < 0 || u > maxId
+                    || v < 0 || v > maxId) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                name + " node ids must be between "
+                                        + "0 and " + maxId));
+            }
+            if (u.equals(v)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                name + " does not allow "
+                                        + "self-loops"));
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 400 like the shared undirected check (1..12 edges,
+     * ids 0..9, no self-loops), plus fewer than 2
+     * distinct nodes. Null means "no error".
+     */
+    private ResponseEntity<?> validateBlossom(TraceRequest request) {
+        ResponseEntity<?> error = validateUndirectedEdges(request,
+                "blossom matching", 12, 9);
+        if (error != null) {
+            return error;
+        }
+        Set<Integer> nodes = new HashSet<>();
+        for (List<Integer> edge : request.getGraphEdges()) {
+            nodes.add(edge.get(0));
+            nodes.add(edge.get(1));
+        }
+        if (nodes.size() < 2) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "blossom matching needs at least "
+                                    + "2 distinct nodes"));
+        }
+        return null;
+    }
+
+    /** 400 like the shared check (1..15 edges, ids 0..7). */
+    private ResponseEntity<?> validateMaxClique(TraceRequest request) {
+        return validateUndirectedEdges(request, "maximum clique",
+                15, 7);
+    }
+
+    /** 400 like the shared check (1..12 edges, ids 0..9). */
+    private ResponseEntity<?> validateGraphColoring(
+            TraceRequest request) {
+        return validateUndirectedEdges(request, "graph coloring",
+                12, 9);
+    }
+
+    /** 400 like the shared check (1..12 edges, ids 0..9). */
+    private ResponseEntity<?> validateVertexCover(
+            TraceRequest request) {
+        return validateUndirectedEdges(request, "vertex cover",
+                12, 9);
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns) or any cell is not 0 or 1.
+     * Null means "no error".
+     */
+    private ResponseEntity<?> validateGameOfLife(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "game of life needs a matrix of "
+                                    + "2..6 rows and 2..6 columns, "
+                                    + "each cell between -999 and "
+                                    + "999"));
+        }
+        for (int[] row : matrix) {
+            for (int v : row) {
+                if (v != 0 && v != 1) {
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("error",
+                                    "game of life needs a binary "
+                                            + "matrix (0s and 1s)"));
+                }
+            }
+        }
+        return null;
+    }
+
+    /** True when every row and every column is sorted ascending. */
+    private boolean isSortedRowsCols(int[][] matrix) {
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 1; c < cols; c++) {
+                if (matrix[r][c] < matrix[r][c - 1]) {
+                    return false;
+                }
+            }
+        }
+        for (int c = 0; c < cols; c++) {
+            for (int r = 1; r < rows; r++) {
+                if (matrix[r][c] < matrix[r - 1][c]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** True when every row is sorted ascending. */
+    private boolean isSortedRows(int[][] matrix) {
+        for (int[] row : matrix) {
+            for (int c = 1; c < row.length; c++) {
+                if (row[c] < row[c - 1]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns), any row or column is not
+     * sorted ascending, or the target is missing. Null
+     * means "no error".
+     */
+    private ResponseEntity<?> validateSearch2d2(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "search a 2D matrix II needs a "
+                                    + "matrix of 2..6 rows and "
+                                    + "2..6 columns, each cell "
+                                    + "between -999 and 999"));
+        }
+        if (!isSortedRowsCols(matrix)) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "search a 2D matrix II needs every "
+                                    + "row and column sorted "
+                                    + "ascending"));
+        }
+        if (request.getTarget() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "target must not be null"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns), any row or column is not
+     * sorted ascending, or k (target) is missing or
+     * outside 1..rows*cols. Null means "no error".
+     */
+    private ResponseEntity<?> validateKthSmallest(
+            TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "kth smallest needs a matrix of "
+                                    + "2..6 rows and 2..6 columns, "
+                                    + "each cell between -999 and "
+                                    + "999"));
+        }
+        if (!isSortedRowsCols(matrix)) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "kth smallest needs every row and "
+                                    + "column sorted ascending"));
+        }
+        if (request.getTarget() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "target must not be null"));
+        }
+        int total = matrix.length * matrix[0].length;
+        if (request.getTarget() < 1 || request.getTarget() > total) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "kth smallest needs k between 1 and "
+                                    + total));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns), any row is not sorted
+     * ascending, or the element count is even. Null
+     * means "no error".
+     */
+    private ResponseEntity<?> validateRowMedian(
+            TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "row-wise median needs a matrix of "
+                                    + "2..6 rows and 2..6 columns, "
+                                    + "each cell between -999 and "
+                                    + "999"));
+        }
+        if (!isSortedRows(matrix)) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "row-wise median needs every row "
+                                    + "sorted ascending"));
+        }
+        if ((matrix.length * matrix[0].length) % 2 == 0) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "row-wise median needs an odd "
+                                    + "number of elements"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when value (eggs) is missing or outside 1..5,
+     * or target (floors) is missing or outside 1..30.
+     * Null means "no error".
+     */
+    private ResponseEntity<?> validateEggDrop(TraceRequest request) {
+        if (request == null || request.getValue() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "egg drop needs eggs (value)"));
+        }
+        if (request.getValue() < 1 || request.getValue() > 5) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "egg drop needs between 1 and 5 eggs"));
+        }
+        if (request.getTarget() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "egg drop needs floors (target)"));
+        }
+        if (request.getTarget() < 1 || request.getTarget() > 30) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "egg drop needs between 1 and 30 "
+                                    + "floors"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when values is missing, has fewer than 2 or
+     * more than 6 entries, or any value is null or
+     * outside 1..99. Null means "no error".
+     */
+    private ResponseEntity<?> validateBurstBalloons(
+            TraceRequest request) {
+        if (request == null || request.getValues() == null
+                || request.getValues().size() < 2
+                || request.getValues().size() > 6) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "burst balloons needs between 2 "
+                                    + "and 6 balloon values"));
+        }
+        for (Integer v : request.getValues()) {
+            if (v == null || v < 1 || v > 99) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "balloon values must be "
+                                        + "between 1 and 99"));
+            }
+        }
+        return null;
+    }
+
+    /** True for a non-empty string of at most 15 lowercase letters. */
+    private boolean isLowercaseWord(String s) {
+        if (s == null || s.isEmpty() || s.length() > 15) {
+            return false;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch < 'a' || ch > 'z') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * 400 when word is missing, longer than 15 or not
+     * lowercase letters, or words is missing, has fewer
+     * than 1 or more than 10 entries, or any dictionary
+     * word is empty, longer than 15 or not lowercase
+     * letters. Null means "no error".
+     */
+    private ResponseEntity<?> validateWordBreak(
+            TraceRequest request) {
+        if (request == null || !isLowercaseWord(request.getWord())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "word break needs a word of 1..15 "
+                                    + "lowercase letters"));
+        }
+        if (request.getWords() == null
+                || request.getWords().isEmpty()
+                || request.getWords().size() > 10) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "word break needs between 1 and 10 "
+                                    + "dictionary words"));
+        }
+        for (String w : request.getWords()) {
+            if (!isLowercaseWord(w)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "dictionary words must be "
+                                        + "1..15 lowercase "
+                                        + "letters"));
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 400 when word is missing, longer than 15 or not
+     * all digits. Null means "no error".
+     */
+    private ResponseEntity<?> validateDecodeWays(
+            TraceRequest request) {
+        String word = request == null ? null : request.getWord();
+        if (word == null || word.isEmpty() || word.length() > 15) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "decode ways needs a digit string "
+                                    + "of 1..15 digits"));
+        }
+        for (int i = 0; i < word.length(); i++) {
+            if (!Character.isDigit(word.charAt(i))) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error",
+                                "decode ways needs a digit "
+                                        + "string of 1..15 digits"));
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Parses the edges of a Phase 32 tree-query request
+     * into the sorted node list, or returns null when
+     * the edges do not form a tree rooted at 0 (2..10
+     * nodes, ids 0..9, root 0 present, exactly n-1
+     * edges, no self-loops or duplicates, connected).
+     */
+    private List<Integer> parseTreeNodes(TraceRequest request) {
+        if (request == null || request.getGraphEdges() == null
+                || request.getGraphEdges().isEmpty()) {
+            return null;
+        }
+        Set<Integer> nodes = new HashSet<>();
+        Set<String> seenEdges = new HashSet<>();
+        Map<Integer, Set<Integer>> adj = new HashMap<>();
+        int edgeCount = 0;
+        for (List<Integer> edge : request.getGraphEdges()) {
+            if (edge == null || (edge.size() != 2 && edge.size() != 3)) {
+                return null;
+            }
+            Integer u = edge.get(0);
+            Integer v = edge.get(1);
+            if (u == null || v == null || u.equals(v)
+                    || u < 0 || u > 9 || v < 0 || v > 9) {
+                return null;
+            }
+            String key = Math.min(u, v) + ":" + Math.max(u, v);
+            if (!seenEdges.add(key)) {
+                return null;
+            }
+            edgeCount++;
+            nodes.add(u);
+            nodes.add(v);
+            adj.computeIfAbsent(u, k -> new HashSet<>()).add(v);
+            adj.computeIfAbsent(v, k -> new HashSet<>()).add(u);
+        }
+        int n = nodes.size();
+        if (n < 2 || n > 10 || edgeCount != n - 1
+                || !nodes.contains(0)) {
+            return null;
+        }
+        Set<Integer> seen = new HashSet<>();
+        List<Integer> queue = new ArrayList<>();
+        queue.add(0);
+        seen.add(0);
+        while (!queue.isEmpty()) {
+            Integer u = queue.remove(0);
+            for (Integer v : adj.getOrDefault(u, Set.of())) {
+                if (seen.add(v)) {
+                    queue.add(v);
+                }
+            }
+        }
+        if (!seen.containsAll(nodes)) {
+            return null;
+        }
+        List<Integer> sorted = new ArrayList<>(nodes);
+        sorted.sort(Integer::compareTo);
+        return sorted;
+    }
+
+    /**
+     * 400 when the edges do not form a tree rooted at 0.
+     * Null means "no error".
+     */
+    private ResponseEntity<?> validateTree(TraceRequest request,
+                                           String algorithm) {
+        if (parseTreeNodes(request) == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", algorithm
+                            + " needs edges forming a tree rooted "
+                            + "at 0 (2..10 nodes, ids 0..9, n-1 "
+                            + "edges, connected)"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the edges are not a tree, or start/target
+     * is missing or not a node in the tree. Null means
+     * "no error".
+     */
+    private ResponseEntity<?> validateLca(TraceRequest request) {
+        ResponseEntity<?> error = validateTree(request, "lca");
+        if (error != null) {
+            return error;
+        }
+        if (request.getStart() == null
+                || request.getTarget() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "start and target must not be null"));
+        }
+        List<Integer> nodes = parseTreeNodes(request);
+        if (!nodes.contains(request.getStart())
+                || !nodes.contains(request.getTarget())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "start and target must be nodes in the "
+                                    + "tree"));
+        }
+        return null;
+    }
+
+    /** 400 when the edges are not a tree. Null means "no error". */
+    private ResponseEntity<?> validateDiameter(TraceRequest request) {
+        return validateTree(request, "tree diameter");
+    }
+
+    /**
+     * 400 when the edges are not a tree, values is
+     * missing, has a null, or its length differs from
+     * the node count, or the target is missing. Null
+     * means "no error".
+     */
+    private ResponseEntity<?> validatePathSum(TraceRequest request) {
+        ResponseEntity<?> error = validateTree(request, "path sum");
+        if (error != null) {
+            return error;
+        }
+        List<Integer> nodes = parseTreeNodes(request);
+        if (request.getValues() == null
+                || request.getValues().size() != nodes.size()
+                || hasNullValue(request.getValues())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "path sum needs one value per node ("
+                                    + nodes.size() + " values)"));
+        }
+        if (request.getTarget() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "target must not be null"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the edges are not a tree, or values is
+     * missing, has a null, or its length differs from
+     * the node count. Null means "no error".
+     */
+    private ResponseEntity<?> validateSubtreeQueries(
+            TraceRequest request) {
+        ResponseEntity<?> error = validateTree(request,
+                "subtree queries");
+        if (error != null) {
+            return error;
+        }
+        List<Integer> nodes = parseTreeNodes(request);
+        if (request.getValues() == null
+                || request.getValues().size() != nodes.size()
+                || hasNullValue(request.getValues())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "subtree queries needs one value per "
+                                    + "node (" + nodes.size()
+                                    + " values)"));
+        }
+        return null;
+    }
+
+    /** True when the list holds a null (List.of rejects contains(null)). */
+    private boolean hasNullValue(List<Integer> values) {
+        for (Integer v : values) {
+            if (v == null) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

@@ -95,6 +95,22 @@ import java.util.Map;
  * matrix/diagonaltraverse and matrix/maximalsquare —
  * Graphs v3 and Matrices v3). The Phase 29 comment said 125;
  * the list itself already held 128.</p>
+ *
+ * <p>Updated for Phase 32 (2026-11-28): the endpoint list now covers
+ * all 146 POST trace endpoints (Phase 32's graph/pushrelabel,
+ * graph/arborescence, graph/gomoryhu, graph/eulerian,
+ * matrix/islands, matrix/floodfill, matrix/matrix01,
+ * matrix/rotting, tree/lca, tree/diameter, tree/pathsum and
+ * tree/subtreequeries — Graphs v4, Matrices v4 and Tree
+ * Queries).</p>
+ *
+ * <p>Updated for Phase 33 (2026-11-28): the endpoint list now
+ * covers all 158 POST trace endpoints (Phase 33's
+ * graph/blossom, graph/maxclique, graph/graphcoloring,
+ * graph/vertexcover, matrix/gameoflife, matrix/search2d2,
+ * matrix/kthsmallest, matrix/rowmedian, dp/eggdrop,
+ * dp/burstballoons, dp/wordbreak and dp/decodeways — Graphs
+ * v5, Matrices v5 and DP v2).</p>
 
  * <p>No pom change needed — spring-boot-starter-web only.</p>
  */
@@ -160,6 +176,14 @@ public class HomeController {
                         "POST /api/graph/dinic",
                         "POST /api/graph/johnson",
                         "POST /api/graph/stoerwagner",
+                        "POST /api/graph/pushrelabel",
+                        "POST /api/graph/arborescence",
+                        "POST /api/graph/gomoryhu",
+                        "POST /api/graph/eulerian",
+                        "POST /api/graph/blossom",
+                        "POST /api/graph/maxclique",
+                        "POST /api/graph/graphcoloring",
+                        "POST /api/graph/vertexcover",
                         "POST /api/flow/hopcroftkarp",
                         "POST /api/flow/mincostflow",
                         "POST /api/flow/hungarian",
@@ -190,6 +214,10 @@ public class HomeController {
                         "POST /api/dp/lps",
                         "POST /api/dp/lis",
                         "POST /api/dp/mcm",
+                        "POST /api/dp/eggdrop",
+                        "POST /api/dp/burstballoons",
+                        "POST /api/dp/wordbreak",
+                        "POST /api/dp/decodeways",
                         "POST /api/avl/insert",
                         "POST /api/avl/search",
                         "POST /api/avl/delete",
@@ -241,6 +269,18 @@ public class HomeController {
                         "POST /api/matrix/transpose",
                         "POST /api/matrix/diagonaltraverse",
                         "POST /api/matrix/maximalsquare",
+                        "POST /api/matrix/islands",
+                        "POST /api/matrix/floodfill",
+                        "POST /api/matrix/matrix01",
+                        "POST /api/matrix/rotting",
+                        "POST /api/matrix/gameoflife",
+                        "POST /api/matrix/search2d2",
+                        "POST /api/matrix/kthsmallest",
+                        "POST /api/matrix/rowmedian",
+                        "POST /api/tree/lca",
+                        "POST /api/tree/diameter",
+                        "POST /api/tree/pathsum",
+                        "POST /api/tree/subtreequeries",
                         "POST /api/backtracking/nqueens",
                         "POST /api/backtracking/sudoku",
                         "POST /api/skiplist/insert"
