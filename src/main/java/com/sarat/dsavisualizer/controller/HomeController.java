@@ -83,6 +83,35 @@ import java.util.Map;
  * flow/mincostflow and flow/hungarian — advanced trees and
  * matching &amp; flow).</p>
  *
+ * <p>Updated for Phase 28 (2026-11-23): the endpoint list now covers
+ * all 124 POST trace endpoints (Phase 28's string/bwt,
+ * string/lz77, string/bitap, range/bit2d, range/implicittreap,
+ * range/cartesiantree, matrix/rotatematrix, matrix/spiralorder
+ * and matrix/matrixmult — string v4, range v4 and matrices).</p>
+ *
+ * <p>Updated for Phase 31 (2026-11-24): the endpoint list now covers
+ * all 134 POST trace endpoints (Phase 31's graph/dinic,
+ * graph/johnson, graph/stoerwagner, matrix/transpose,
+ * matrix/diagonaltraverse and matrix/maximalsquare —
+ * Graphs v3 and Matrices v3). The Phase 29 comment said 125;
+ * the list itself already held 128.</p>
+ *
+ * <p>Updated for Phase 32 (2026-11-28): the endpoint list now covers
+ * all 146 POST trace endpoints (Phase 32's graph/pushrelabel,
+ * graph/arborescence, graph/gomoryhu, graph/eulerian,
+ * matrix/islands, matrix/floodfill, matrix/matrix01,
+ * matrix/rotting, tree/lca, tree/diameter, tree/pathsum and
+ * tree/subtreequeries — Graphs v4, Matrices v4 and Tree
+ * Queries).</p>
+ *
+ * <p>Updated for Phase 33 (2026-11-28): the endpoint list now
+ * covers all 158 POST trace endpoints (Phase 33's
+ * graph/blossom, graph/maxclique, graph/graphcoloring,
+ * graph/vertexcover, matrix/gameoflife, matrix/search2d2,
+ * matrix/kthsmallest, matrix/rowmedian, dp/eggdrop,
+ * dp/burstballoons, dp/wordbreak and dp/decodeways — Graphs
+ * v5, Matrices v5 and DP v2).</p>
+
  * <p>No pom change needed — spring-boot-starter-web only.</p>
  */
 @RestController
@@ -136,6 +165,7 @@ public class HomeController {
                         "POST /api/graph/dijkstra",
                         "POST /api/graph/prim",
                         "POST /api/graph/kruskal",
+                        "POST /api/graph/boruvka",
                         "POST /api/graph/bellmanford",
                         "POST /api/graph/toposort",
                         "POST /api/graph/astar",
@@ -143,6 +173,17 @@ public class HomeController {
                         "POST /api/graph/floydwarshall",
                         "POST /api/graph/scc",
                         "POST /api/graph/maxflow",
+                        "POST /api/graph/dinic",
+                        "POST /api/graph/johnson",
+                        "POST /api/graph/stoerwagner",
+                        "POST /api/graph/pushrelabel",
+                        "POST /api/graph/arborescence",
+                        "POST /api/graph/gomoryhu",
+                        "POST /api/graph/eulerian",
+                        "POST /api/graph/blossom",
+                        "POST /api/graph/maxclique",
+                        "POST /api/graph/graphcoloring",
+                        "POST /api/graph/vertexcover",
                         "POST /api/flow/hopcroftkarp",
                         "POST /api/flow/mincostflow",
                         "POST /api/flow/hungarian",
@@ -173,6 +214,10 @@ public class HomeController {
                         "POST /api/dp/lps",
                         "POST /api/dp/lis",
                         "POST /api/dp/mcm",
+                        "POST /api/dp/eggdrop",
+                        "POST /api/dp/burstballoons",
+                        "POST /api/dp/wordbreak",
+                        "POST /api/dp/decodeways",
                         "POST /api/avl/insert",
                         "POST /api/avl/search",
                         "POST /api/avl/delete",
@@ -209,6 +254,33 @@ public class HomeController {
                         "POST /api/range/lazyseg",
                         "POST /api/range/pstkth",
                         "POST /api/range/sqrtdecomp2",
+                        "POST /api/string/bwt",
+                        "POST /api/string/lz77",
+                        "POST /api/string/bitap",
+                        "POST /api/range/bit2d",
+                        "POST /api/range/implicittreap",
+                        "POST /api/range/cartesiantree",
+                        "POST /api/matrix/rotatematrix",
+                        "POST /api/matrix/spiralorder",
+                        "POST /api/matrix/matrixmult",
+                        "POST /api/matrix/search2d",
+                        "POST /api/matrix/setzeroes",
+                        "POST /api/matrix/wordsearch",
+                        "POST /api/matrix/transpose",
+                        "POST /api/matrix/diagonaltraverse",
+                        "POST /api/matrix/maximalsquare",
+                        "POST /api/matrix/islands",
+                        "POST /api/matrix/floodfill",
+                        "POST /api/matrix/matrix01",
+                        "POST /api/matrix/rotting",
+                        "POST /api/matrix/gameoflife",
+                        "POST /api/matrix/search2d2",
+                        "POST /api/matrix/kthsmallest",
+                        "POST /api/matrix/rowmedian",
+                        "POST /api/tree/lca",
+                        "POST /api/tree/diameter",
+                        "POST /api/tree/pathsum",
+                        "POST /api/tree/subtreequeries",
                         "POST /api/backtracking/nqueens",
                         "POST /api/backtracking/sudoku",
                         "POST /api/skiplist/insert"
