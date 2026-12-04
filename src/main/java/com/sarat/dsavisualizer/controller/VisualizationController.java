@@ -120,6 +120,18 @@ import com.sarat.dsavisualizer.service.RowMedianService;
 import com.sarat.dsavisualizer.service.Search2d2Service;
 import com.sarat.dsavisualizer.service.VertexCoverService;
 import com.sarat.dsavisualizer.service.WordBreakService;
+import com.sarat.dsavisualizer.service.TwoSatService;
+import com.sarat.dsavisualizer.service.HamiltonianService;
+import com.sarat.dsavisualizer.service.MisService;
+import com.sarat.dsavisualizer.service.DominatingSetService;
+import com.sarat.dsavisualizer.service.RegexMatchService;
+import com.sarat.dsavisualizer.service.WildcardMatchService;
+import com.sarat.dsavisualizer.service.PalPartitionService;
+import com.sarat.dsavisualizer.service.DistinctSubseqService;
+import com.sarat.dsavisualizer.service.MatExpService;
+import com.sarat.dsavisualizer.service.SpiralGenService;
+import com.sarat.dsavisualizer.service.ReshapeService;
+import com.sarat.dsavisualizer.service.ToeplitzService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -390,6 +402,36 @@ import java.util.Set;
  * empty, longer than 15 or not lowercase letters.
  * Decode ways 400 when word is missing, longer than 15
  * or not all digits.
+ * Validation rule (Phase 34): 2-SAT 400 when word is
+ * missing or not clauses of signed literals ("1,2;-1,3"
+ * form), the clause count is outside 1..12, a literal is
+ * 0, |a| == |b| in a clause, or the variable count (max
+ * |literal|) is outside 2..5. Hamiltonian cycle 400 like
+ * the shared undirected check (1..21 edges, ids 0..6, no
+ * self-loops), plus fewer than 3 or more than 7 distinct
+ * nodes or node 0 missing. Maximum independent set 400
+ * when the edges do not form a tree rooted at 0, or the
+ * tree has more than 8 nodes. Dominating set 400 like
+ * the shared undirected check (1..12 edges, ids 0..7, no
+ * self-loops). Regex matching 400 when word is missing,
+ * longer than 8 or not lowercase letters, or words does
+ * not hold exactly one pattern of 1..8 lowercase / '.' /
+ * '*' with no leading '*' and no '**'. Wildcard matching
+ * the same with '?' in place of '.' (a leading '*' is
+ * fine). Palindrome partitioning 400 when word is
+ * missing, longer than 6 or not lowercase letters.
+ * Distinct subsequences 400 when word is missing, longer
+ * than 8 or not lowercase letters, or words does not
+ * hold exactly one target of 1..6 lowercase letters
+ * longer than the word. Matrix exponentiation 400 when
+ * the matrix is missing/unparseable, not exactly 2x2,
+ * any value is outside -9..9, or the exponent (value) is
+ * missing or outside 0..12. Spiral generation 400 when
+ * value is missing or outside 2..6. Reshape 400 when the
+ * matrix is bad (2..6 x 2..6), new rows (value) or new
+ * columns (target) is missing or outside 1..6, or
+ * rows*cols differs from the element count. Toeplitz
+ * check 400 when the matrix is bad (2..6 x 2..6).
  */
 @RestController
 @RequestMapping("/api")
@@ -513,6 +555,18 @@ public class VisualizationController {
     private final BurstBalloonsService burstBalloonsService;
     private final WordBreakService wordBreakService;
     private final DecodeWaysService decodeWaysService;
+    private final TwoSatService twoSatService;
+    private final HamiltonianService hamiltonianService;
+    private final MisService misService;
+    private final DominatingSetService dominatingSetService;
+    private final RegexMatchService regexMatchService;
+    private final WildcardMatchService wildcardMatchService;
+    private final PalPartitionService palPartitionService;
+    private final DistinctSubseqService distinctSubseqService;
+    private final MatExpService matExpService;
+    private final SpiralGenService spiralGenService;
+    private final ReshapeService reshapeService;
+    private final ToeplitzService toeplitzService;
 
     public VisualizationController(SortingService sortingService,
                                    SearchService searchService,
@@ -630,7 +684,19 @@ public class VisualizationController {
                                    EggDropService eggDropService,
                                    BurstBalloonsService burstBalloonsService,
                                    WordBreakService wordBreakService,
-                                   DecodeWaysService decodeWaysService) {
+                                   DecodeWaysService decodeWaysService,
+                                   TwoSatService twoSatService,
+                                   HamiltonianService hamiltonianService,
+                                   MisService misService,
+                                   DominatingSetService dominatingSetService,
+                                   RegexMatchService regexMatchService,
+                                   WildcardMatchService wildcardMatchService,
+                                   PalPartitionService palPartitionService,
+                                   DistinctSubseqService distinctSubseqService,
+                                   MatExpService matExpService,
+                                   SpiralGenService spiralGenService,
+                                   ReshapeService reshapeService,
+                                   ToeplitzService toeplitzService) {
         this.sortingService = sortingService;
         this.searchService = searchService;
         this.stackService = stackService;
@@ -748,6 +814,18 @@ public class VisualizationController {
         this.burstBalloonsService = burstBalloonsService;
         this.wordBreakService = wordBreakService;
         this.decodeWaysService = decodeWaysService;
+        this.twoSatService = twoSatService;
+        this.hamiltonianService = hamiltonianService;
+        this.misService = misService;
+        this.dominatingSetService = dominatingSetService;
+        this.regexMatchService = regexMatchService;
+        this.wildcardMatchService = wildcardMatchService;
+        this.palPartitionService = palPartitionService;
+        this.distinctSubseqService = distinctSubseqService;
+        this.matExpService = matExpService;
+        this.spiralGenService = spiralGenService;
+        this.reshapeService = reshapeService;
+        this.toeplitzService = toeplitzService;
     }
 
     @GetMapping("/health")
@@ -1369,6 +1447,61 @@ public class VisualizationController {
                 new TraceResponse("Decode Ways", steps));
     }
 
+    // ---- Regex matching, wildcard matching, palindrome
+    // partitioning, distinct subsequences (Phase 34, DP v3) ----
+
+    @PostMapping("/dp/regexmatch")
+    public ResponseEntity<?> regexMatch(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateRegexMatch(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = regexMatchService.regexMatch(
+                request.getWord(), request.getWords());
+        return ResponseEntity.ok(
+                new TraceResponse("Regex Matching", steps));
+    }
+
+    @PostMapping("/dp/wildcardmatch")
+    public ResponseEntity<?> wildcardMatch(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateWildcardMatch(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = wildcardMatchService.wildcardMatch(
+                request.getWord(), request.getWords());
+        return ResponseEntity.ok(
+                new TraceResponse("Wildcard Matching", steps));
+    }
+
+    @PostMapping("/dp/palpartition")
+    public ResponseEntity<?> palPartition(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validatePalPartition(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = palPartitionService.palPartition(
+                request.getWord());
+        return ResponseEntity.ok(
+                new TraceResponse("Palindrome Partitioning", steps));
+    }
+
+    @PostMapping("/dp/distinctsubseq")
+    public ResponseEntity<?> distinctSubseq(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateDistinctSubseq(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = distinctSubseqService.distinctSubseq(
+                request.getWord(), request.getWords());
+        return ResponseEntity.ok(
+                new TraceResponse("Distinct Subsequences", steps));
+    }
+
     // ---- Segment tree (Phase 13) ----
 
     @PostMapping("/segmenttree/build")
@@ -1939,6 +2072,61 @@ public class VisualizationController {
                 request.getGraphEdges());
         return ResponseEntity.ok(
                 new TraceResponse("Vertex Cover", steps));
+    }
+
+    // ---- 2-SAT, Hamiltonian cycle, max independent set,
+    // dominating set (Phase 34, graphs v6) ----
+
+    @PostMapping("/graph/twosat")
+    public ResponseEntity<?> graphTwoSat(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateTwoSat(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = twoSatService.twoSat(
+                request.getWord());
+        return ResponseEntity.ok(
+                new TraceResponse("2-SAT", steps));
+    }
+
+    @PostMapping("/graph/hamiltonian")
+    public ResponseEntity<?> graphHamiltonian(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateHamiltonian(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = hamiltonianService.hamiltonian(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Hamiltonian Cycle", steps));
+    }
+
+    @PostMapping("/graph/mis")
+    public ResponseEntity<?> graphMis(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateMis(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = misService.mis(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Maximum Independent Set", steps));
+    }
+
+    @PostMapping("/graph/dominatingset")
+    public ResponseEntity<?> graphDominatingSet(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateDominatingSet(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = dominatingSetService.dominatingSet(
+                request.getGraphEdges());
+        return ResponseEntity.ok(
+                new TraceResponse("Dominating Set", steps));
     }
 
     @PostMapping("/lfu/simulate")
@@ -2772,6 +2960,62 @@ public class VisualizationController {
                 request.getWord());
         return ResponseEntity.ok(new TraceResponse(
                 "Median in a Row-Wise Sorted Matrix", steps));
+    }
+
+    // ---- Matrix exponentiation, spiral generation,
+    // reshape, Toeplitz check (Phase 34, matrices v6) ----
+
+    @PostMapping("/matrix/matexp")
+    public ResponseEntity<?> matrixMatExp(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateMatExp(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = matExpService.matExp(
+                request.getWord(), request.getValue());
+        return ResponseEntity.ok(new TraceResponse(
+                "Matrix Exponentiation", steps));
+    }
+
+    @PostMapping("/matrix/spiralgen")
+    public ResponseEntity<?> matrixSpiralGen(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateSpiralGen(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = spiralGenService.spiralGen(
+                request.getValue());
+        return ResponseEntity.ok(new TraceResponse(
+                "Spiral Generation", steps));
+    }
+
+    @PostMapping("/matrix/reshape")
+    public ResponseEntity<?> matrixReshape(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateReshape(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = reshapeService.reshape(
+                request.getWord(), request.getValue(),
+                request.getTarget());
+        return ResponseEntity.ok(new TraceResponse(
+                "Reshape Matrix", steps));
+    }
+
+    @PostMapping("/matrix/toeplitz")
+    public ResponseEntity<?> matrixToeplitz(
+            @RequestBody TraceRequest request) {
+        ResponseEntity<?> error = validateToeplitz(request);
+        if (error != null) {
+            return error;
+        }
+        List<Step> steps = toeplitzService.toeplitz(
+                request.getWord());
+        return ResponseEntity.ok(new TraceResponse(
+                "Toeplitz Check", steps));
     }
 
     // ---- LCA, tree diameter, path-sum, subtree queries
@@ -7031,6 +7275,360 @@ public class VisualizationController {
                                 "decode ways needs a digit "
                                         + "string of 1..15 digits"));
             }
+        }
+        return null;
+    }
+
+    /**
+     * 400 when word is missing or not clauses of signed
+     * literals ("1,2;-1,3" form), the clause count is
+     * outside 1..12, a literal is 0, |a| == |b| in a
+     * clause, or the variable count (max |literal|) is
+     * outside 2..5. Null means "no error".
+     */
+    private ResponseEntity<?> validateTwoSat(TraceRequest request) {
+        String word = request == null ? null : request.getWord();
+        String error = "2-SAT needs clauses of signed literals "
+                + "like \"1,2;-1,3\" (2..5 variables, 1..12 "
+                + "clauses)";
+        if (word == null || word.isBlank()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", error));
+        }
+        String[] parts = word.trim().split(";", -1);
+        if (parts.length < 1 || parts.length > 12) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", error));
+        }
+        int n = 0;
+        for (String part : parts) {
+            String[] pair = part.trim().split(",", -1);
+            if (pair.length != 2) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", error));
+            }
+            int a;
+            int b;
+            try {
+                a = Integer.parseInt(pair[0].trim());
+                b = Integer.parseInt(pair[1].trim());
+            } catch (NumberFormatException e) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", error));
+            }
+            if (a == 0 || b == 0 || Math.abs(a) == Math.abs(b)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", error));
+            }
+            n = Math.max(n, Math.max(Math.abs(a), Math.abs(b)));
+        }
+        if (n < 2 || n > 5) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", error));
+        }
+        return null;
+    }
+
+    /**
+     * 400 like the shared undirected check (1..21 edges,
+     * ids 0..6, no self-loops), plus fewer than 3 or
+     * more than 7 distinct nodes or node 0 missing. Null
+     * means "no error".
+     */
+    private ResponseEntity<?> validateHamiltonian(
+            TraceRequest request) {
+        ResponseEntity<?> error = validateUndirectedEdges(request,
+                "hamiltonian cycle", 21, 6);
+        if (error != null) {
+            return error;
+        }
+        Set<Integer> nodes = new HashSet<>();
+        for (List<Integer> edge : request.getGraphEdges()) {
+            nodes.add(edge.get(0));
+            nodes.add(edge.get(1));
+        }
+        if (nodes.size() < 3 || nodes.size() > 7
+                || !nodes.contains(0)) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "hamiltonian cycle needs 3..7 "
+                                    + "distinct nodes including "
+                                    + "node 0"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the edges do not form a tree rooted at 0,
+     * or the tree has more than 8 nodes. Null means "no
+     * error".
+     */
+    private ResponseEntity<?> validateMis(TraceRequest request) {
+        List<Integer> nodes = parseTreeNodes(request);
+        if (nodes == null || nodes.size() > 8) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "maximum independent set needs "
+                                    + "edges forming a tree rooted "
+                                    + "at 0 (2..8 nodes, ids 0..9, "
+                                    + "n-1 edges, connected)"));
+        }
+        return null;
+    }
+
+    /** 400 like the shared check (1..12 edges, ids 0..7). */
+    private ResponseEntity<?> validateDominatingSet(
+            TraceRequest request) {
+        return validateUndirectedEdges(request, "dominating set",
+                12, 7);
+    }
+
+    /** True for a regex pattern: [a-z.*], no leading '*', no '**'. */
+    private boolean isRegexPattern(String p) {
+        if (p == null || p.isEmpty() || p.length() > 8
+                || p.charAt(0) == '*') {
+            return false;
+        }
+        for (int i = 0; i < p.length(); i++) {
+            char ch = p.charAt(i);
+            if (!((ch >= 'a' && ch <= 'z') || ch == '.' || ch == '*')) {
+                return false;
+            }
+            if (ch == '*' && i + 1 < p.length()
+                    && p.charAt(i + 1) == '*') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** True for a wildcard pattern: [a-z?*], 1..8 chars. */
+    private boolean isWildcardPattern(String p) {
+        if (p == null || p.isEmpty() || p.length() > 8) {
+            return false;
+        }
+        for (int i = 0; i < p.length(); i++) {
+            char ch = p.charAt(i);
+            if (!((ch >= 'a' && ch <= 'z') || ch == '?' || ch == '*')) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * 400 when word is missing, longer than 8 or not
+     * lowercase letters, or words does not hold exactly
+     * one regex pattern (1..8 of lowercase / '.' / '*',
+     * no leading '*', no '**'). Null means "no error".
+     */
+    private ResponseEntity<?> validateRegexMatch(
+            TraceRequest request) {
+        if (request == null || !isLowercaseWord(request.getWord())
+                || request.getWord().length() > 8) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "regex matching needs a word of "
+                                    + "1..8 lowercase letters"));
+        }
+        if (request.getWords() == null
+                || request.getWords().size() != 1
+                || !isRegexPattern(request.getWords().get(0))) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "regex matching needs one pattern "
+                                    + "of 1..8 lowercase letters, "
+                                    + "'.' and '*' (no leading "
+                                    + "'*', no '**')"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when word is missing, longer than 8 or not
+     * lowercase letters, or words does not hold exactly
+     * one wildcard pattern (1..8 of lowercase / '?' /
+     * '*'). Null means "no error".
+     */
+    private ResponseEntity<?> validateWildcardMatch(
+            TraceRequest request) {
+        if (request == null || !isLowercaseWord(request.getWord())
+                || request.getWord().length() > 8) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "wildcard matching needs a word "
+                                    + "of 1..8 lowercase letters"));
+        }
+        if (request.getWords() == null
+                || request.getWords().size() != 1
+                || !isWildcardPattern(request.getWords().get(0))) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "wildcard matching needs one "
+                                    + "pattern of 1..8 lowercase "
+                                    + "letters, '?' and '*'"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when word is missing, longer than 6 or not
+     * lowercase letters. Null means "no error".
+     */
+    private ResponseEntity<?> validatePalPartition(
+            TraceRequest request) {
+        if (request == null || !isLowercaseWord(request.getWord())
+                || request.getWord().length() > 6) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "palindrome partitioning needs a "
+                                    + "word of 1..6 lowercase "
+                                    + "letters"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when word is missing, longer than 8 or not
+     * lowercase letters, or words does not hold exactly
+     * one target of 1..6 lowercase letters no longer
+     * than the word. Null means "no error".
+     */
+    private ResponseEntity<?> validateDistinctSubseq(
+            TraceRequest request) {
+        if (request == null || !isLowercaseWord(request.getWord())
+                || request.getWord().length() > 8) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "distinct subsequences needs a "
+                                    + "word of 1..8 lowercase "
+                                    + "letters"));
+        }
+        if (request.getWords() == null
+                || request.getWords().size() != 1
+                || !isLowercaseWord(request.getWords().get(0))
+                || request.getWords().get(0).length() > 6
+                || request.getWords().get(0).length()
+                        > request.getWord().length()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "distinct subsequences needs one "
+                                    + "target of 1..6 lowercase "
+                                    + "letters, no longer than "
+                                    + "the word"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable, not
+     * exactly 2x2, any value is outside -9..9, or the
+     * exponent (value) is missing or outside 0..12. Null
+     * means "no error".
+     */
+    private ResponseEntity<?> validateMatExp(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null || matrix.length != 2
+                || matrix[0].length != 2) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "matrix exponentiation needs a "
+                                    + "2x2 matrix"));
+        }
+        for (int[] row : matrix) {
+            for (int v : row) {
+                if (v < -9 || v > 9) {
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("error",
+                                    "matrix exponentiation "
+                                            + "values must be "
+                                            + "between -9 and 9"));
+                }
+            }
+        }
+        if (request.getValue() == null || request.getValue() < 0
+                || request.getValue() > 12) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "matrix exponentiation needs an "
+                                    + "exponent (value) between "
+                                    + "0 and 12"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when value (the size) is missing or outside
+     * 2..6. Null means "no error".
+     */
+    private ResponseEntity<?> validateSpiralGen(
+            TraceRequest request) {
+        if (request == null || request.getValue() == null
+                || request.getValue() < 2
+                || request.getValue() > 6) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "spiral generation needs a size "
+                                    + "(value) between 2 and 6"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns), new rows (value) or new
+     * columns (target) is missing or outside 1..6, or
+     * rows*cols differs from the element count. Null
+     * means "no error".
+     */
+    private ResponseEntity<?> validateReshape(TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "reshape needs a matrix of 2..6 "
+                                    + "rows and 2..6 columns, "
+                                    + "each cell between -999 "
+                                    + "and 999"));
+        }
+        if (request.getValue() == null || request.getValue() < 1
+                || request.getValue() > 6
+                || request.getTarget() == null
+                || request.getTarget() < 1
+                || request.getTarget() > 6) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "reshape needs new rows (value) "
+                                    + "and columns (target) "
+                                    + "between 1 and 6"));
+        }
+        if (request.getValue() * request.getTarget()
+                != matrix.length * matrix[0].length) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "reshape rows*cols must equal "
+                                    + "the element count"));
+        }
+        return null;
+    }
+
+    /**
+     * 400 when the matrix is missing/unparseable (2..6
+     * rows and 2..6 columns). Null means "no error".
+     */
+    private ResponseEntity<?> validateToeplitz(
+            TraceRequest request) {
+        int[][] matrix = parseMatrixField(
+                request == null ? null : request.getWord());
+        if (matrix == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error",
+                            "toeplitz check needs a matrix of "
+                                    + "2..6 rows and 2..6 "
+                                    + "columns, each cell "
+                                    + "between -999 and 999"));
         }
         return null;
     }
