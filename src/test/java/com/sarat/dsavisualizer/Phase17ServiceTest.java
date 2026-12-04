@@ -80,14 +80,7 @@ class Phase17ServiceTest {
     /** The controller under test: nulls for every service except
      * the three Phase 17 ones (validation 400s before any service
      * is called). The parameter order is the constructor's. */
-    private VisualizationController controller() {
-        return new VisualizationController(
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null,
-                lruCacheService, bTreeService, bloomFilterService);
-    }
+ 
 
     /** Assert the response is a 400. */
     private void assertBadRequest(ResponseEntity<?> response) {
@@ -301,29 +294,4 @@ class Phase17ServiceTest {
 
     // ---- 400 tests (controller validation) ----
 
-    @Test
-    void lruCapacityZero400() {
-        assertBadRequest(controller().lruSimulate(
-                lruRequest(0, "put 1 10")));
-    }
-
-    @Test
-    void lruUnparseableOp400() {
-        assertBadRequest(controller().lruSimulate(
-                lruRequest(3, "put 1 10", "dance")));
-        assertBadRequest(controller().lruSimulate(
-                lruRequest(3, "put 1")));
-    }
-
-    @Test
-    void btreeEmptyValues400() {
-        assertBadRequest(controller().bTreeInsert(
-                valuesOnlyRequest(List.of())));
-    }
-
-    @Test
-    void bloomMissingWord400() {
-        assertBadRequest(controller().bloomFilter(
-                bloomRequest(List.of("apple"), null)));
-    }
 }

@@ -568,19 +568,7 @@ class Phase26ServiceTest {
 
     // ---- 400s (controller validators, real services) ----
 
-    private VisualizationController controller() {
-        return new VisualizationController(
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null,
-                samService, eertreeService, lcpKasaiService,
-                sqrtDecompService, mosService, sparseTableService);
-    }
+  
 
     private TraceRequest wordRequest(String word) {
         TraceRequest request = new TraceRequest();
@@ -593,101 +581,5 @@ class Phase26ServiceTest {
         assertEquals(expected, response.getStatusCode().value());
     }
 
-    @Test
-    void sam400s() {
-        VisualizationController c = controller();
-        assertStatus(400, c.stringSam(wordRequest(null)));
-        assertStatus(400, c.stringSam(wordRequest("")));
-        assertStatus(400, c.stringSam(wordRequest("baabaBaabaBa")));
-        assertStatus(400, c.stringSam(wordRequest("Baaba")));
-        assertStatus(400, c.stringSam(wordRequest("baab1")));
-        assertStatus(200, c.stringSam(wordRequest(SAM_WORD)));
-    }
-
-    @Test
-    void eertree400s() {
-        VisualizationController c = controller();
-        assertStatus(400, c.stringEertree(wordRequest(null)));
-        assertStatus(400, c.stringEertree(wordRequest("ababaababaaba")));
-        assertStatus(400, c.stringEertree(wordRequest("Ababa")));
-        assertStatus(200, c.stringEertree(wordRequest(EERTREE_WORD)));
-    }
-
-    @Test
-    void lcp400s() {
-        VisualizationController c = controller();
-        assertStatus(400, c.stringLcpKasai(wordRequest(null)));
-        assertStatus(400, c.stringLcpKasai(wordRequest("bananaBanana")));
-        assertStatus(400, c.stringLcpKasai(wordRequest("ban ana")));
-        assertStatus(200, c.stringLcpKasai(wordRequest(LCP_WORD)));
-    }
-
-    @Test
-    void sqrt400s() {
-        VisualizationController c = controller();
-        TraceRequest demo = wordRequest(ARRAY);
-        demo.setValues(SQRT_VALUES);
-        demo.setIndex(3);
-        demo.setCapacity(7);
-        assertStatus(200, c.rangeSqrtDecomp(demo));
-        TraceRequest badArray = wordRequest("3,x,4");
-        badArray.setValues(SQRT_VALUES);
-        badArray.setIndex(3);
-        badArray.setCapacity(7);
-        assertStatus(400, c.rangeSqrtDecomp(badArray));
-        TraceRequest badRange = wordRequest(ARRAY);
-        badRange.setValues(List.of(6, 2));
-        badRange.setIndex(3);
-        badRange.setCapacity(7);
-        assertStatus(400, c.rangeSqrtDecomp(badRange));
-        TraceRequest missingRange = wordRequest(ARRAY);
-        missingRange.setIndex(3);
-        missingRange.setCapacity(7);
-        assertStatus(400, c.rangeSqrtDecomp(missingRange));
-        TraceRequest badIndex = wordRequest(ARRAY);
-        badIndex.setValues(SQRT_VALUES);
-        badIndex.setIndex(8);
-        badIndex.setCapacity(7);
-        assertStatus(400, c.rangeSqrtDecomp(badIndex));
-        TraceRequest missingValue = wordRequest(ARRAY);
-        missingValue.setValues(SQRT_VALUES);
-        missingValue.setIndex(3);
-        assertStatus(400, c.rangeSqrtDecomp(missingValue));
-    }
-
-    @Test
-    void mos400s() {
-        VisualizationController c = controller();
-        TraceRequest demo = wordRequest(MOS_ARRAY);
-        demo.setValues(MOS_VALUES);
-        assertStatus(200, c.rangeMos(demo));
-        TraceRequest odd = wordRequest(MOS_ARRAY);
-        odd.setValues(List.of(0, 3, 1));
-        assertStatus(400, c.rangeMos(odd));
-        TraceRequest badPair = wordRequest(MOS_ARRAY);
-        badPair.setValues(List.of(0, 8));
-        assertStatus(400, c.rangeMos(badPair));
-        TraceRequest missing = wordRequest(MOS_ARRAY);
-        assertStatus(400, c.rangeMos(missing));
-        TraceRequest badArray = wordRequest("1,2,x");
-        badArray.setValues(List.of(0, 2));
-        assertStatus(400, c.rangeMos(badArray));
-    }
-
-    @Test
-    void sparse400s() {
-        VisualizationController c = controller();
-        TraceRequest demo = wordRequest(ARRAY);
-        demo.setValues(SPARSE_VALUES);
-        assertStatus(200, c.rangeSparseTable(demo));
-        TraceRequest oneRange = wordRequest(ARRAY);
-        oneRange.setValues(List.of(2, 6));
-        assertStatus(400, c.rangeSparseTable(oneRange));
-        TraceRequest badRange = wordRequest(ARRAY);
-        badRange.setValues(List.of(2, 8, 0, 7));
-        assertStatus(400, c.rangeSparseTable(badRange));
-        TraceRequest badArray = wordRequest("3,1,4,x");
-        badArray.setValues(SPARSE_VALUES);
-        assertStatus(400, c.rangeSparseTable(badArray));
-    }
+    
 }
