@@ -111,6 +111,14 @@ import java.util.Map;
  * matrix/kthsmallest, matrix/rowmedian, dp/eggdrop,
  * dp/burstballoons, dp/wordbreak and dp/decodeways — Graphs
  * v5, Matrices v5 and DP v2).</p>
+ *
+ * <p>Updated for Phase 34 (2026-11-28): the endpoint list now
+ * covers all 170 POST trace endpoints (Phase 34's
+ * graph/twosat, graph/hamiltonian, graph/mis,
+ * graph/dominatingset, dp/regexmatch, dp/wildcardmatch,
+ * dp/palpartition, dp/distinctsubseq, matrix/matexp,
+ * matrix/spiralgen, matrix/reshape and matrix/toeplitz —
+ * Graphs v6, DP v3 and Matrices v6).</p>
 
  * <p>No pom change needed — spring-boot-starter-web only.</p>
  */
@@ -184,6 +192,10 @@ public class HomeController {
                         "POST /api/graph/maxclique",
                         "POST /api/graph/graphcoloring",
                         "POST /api/graph/vertexcover",
+                        "POST /api/graph/twosat",
+                        "POST /api/graph/hamiltonian",
+                        "POST /api/graph/mis",
+                        "POST /api/graph/dominatingset",
                         "POST /api/flow/hopcroftkarp",
                         "POST /api/flow/mincostflow",
                         "POST /api/flow/hungarian",
@@ -218,6 +230,10 @@ public class HomeController {
                         "POST /api/dp/burstballoons",
                         "POST /api/dp/wordbreak",
                         "POST /api/dp/decodeways",
+                        "POST /api/dp/regexmatch",
+                        "POST /api/dp/wildcardmatch",
+                        "POST /api/dp/palpartition",
+                        "POST /api/dp/distinctsubseq",
                         "POST /api/avl/insert",
                         "POST /api/avl/search",
                         "POST /api/avl/delete",
@@ -277,6 +293,10 @@ public class HomeController {
                         "POST /api/matrix/search2d2",
                         "POST /api/matrix/kthsmallest",
                         "POST /api/matrix/rowmedian",
+                        "POST /api/matrix/matexp",
+                        "POST /api/matrix/spiralgen",
+                        "POST /api/matrix/reshape",
+                        "POST /api/matrix/toeplitz",
                         "POST /api/tree/lca",
                         "POST /api/tree/diameter",
                         "POST /api/tree/pathsum",
